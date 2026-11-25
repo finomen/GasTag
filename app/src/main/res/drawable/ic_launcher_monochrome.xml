@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single-colour silhouette for themed icons: the label band is left as a gap with its two lines. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Valve -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M50.5,32h7v4h-7z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M49,26.5h10a1.5,1.5 0,0 1,1.5 1.5v2.5a1.5,1.5 0,0 1,-1.5 1.5h-10a1.5,1.5 0,0 1,-1.5 -1.5v-2.5a1.5,1.5 0,0 1,1.5 -1.5z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M60.5,28h4a1,1 0,0 1,1 1v1a1,1 0,0 1,-1 1h-4z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M52.5,24.5h3v2h-3z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M49.25,22h9.5a1.25,1.25 0,0 1,1.25 1.25v0a1.25,1.25 0,0 1,-1.25 1.25h-9.5a1.25,1.25 0,0 1,-1.25 -1.25v0a1.25,1.25 0,0 1,1.25 -1.25z" />
+    <!-- Cylinder above and below the band -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M41,47A13,13 0,0 1,67 47V48.5H41Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M41,66.5H67V81A4,4 0,0 1,63 85H45A4,4 0,0 1,41 81Z" />
+    <!-- Label lines -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M46,53.5h16a1.5,1.5 0,0 1,1.5 1.5v2a1.5,1.5 0,0 1,-1.5 1.5h-16a1.5,1.5 0,0 1,-1.5 -1.5v-2a1.5,1.5 0,0 1,1.5 -1.5z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M48.5,60.5h11a1,1 0,0 1,1 1v0a1,1 0,0 1,-1 1h-11a1,1 0,0 1,-1 -1v0a1,1 0,0 1,1 -1z" />
+</vector>
