@@ -11,6 +11,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -84,6 +85,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
             } catch (e: Exception) {
+                ensureActive()
                 _message.value = e.message
                 _scanTarget.value = null
             }
@@ -124,6 +126,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
             } catch (e: Exception) {
+                ensureActive()
                 if (echo === client) {
                     _analyzer.value = Link(LinkState.DISCONNECTED, d.name)
                     _message.value = "Analyzer: ${e.message}"
@@ -157,6 +160,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
             } catch (e: Exception) {
+                ensureActive()
                 if (printer === client) {
                     _printer.value = Link(LinkState.DISCONNECTED, d.name)
                     _message.value = "Printer: ${e.message}"
@@ -215,6 +219,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 client.print(bmp, density = PRINT_DENSITY)
                 _message.value = "Printed ${mixText(m)}"
             } catch (e: Exception) {
+                ensureActive()
                 _message.value = "Print failed: ${e.message}"
             } finally {
                 _printing.value = false

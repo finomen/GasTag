@@ -17,6 +17,7 @@ import java.util.UUID
 import java.util.concurrent.Executor
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -154,8 +155,11 @@ class BleGatt(private val context: Context, val device: BluetoothDevice) {
         checkConnectPermission()
         return try {
             op { it.requestMtu(size) }
-        } catch (e: Exception) {
+        } catch (e: IOException) {
             Log.w(TAG, "MTU request failed", e)
+            mtu
+        } catch (e: TimeoutCancellationException) {
+            Log.w(TAG, "MTU request timed out", e)
             mtu
         }
     }
