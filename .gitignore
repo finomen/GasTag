@@ -6,3 +6,6 @@ local.properties
 .kotlin/
 app/release/
 gradle/wrapper/gradle-wrapper.jar
+iosApp/GasTag.xcodeproj/
+xcuserdata/
+iosApp/iosApp/Info.plist

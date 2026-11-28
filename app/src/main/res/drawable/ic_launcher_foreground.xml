@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Dive cylinder with a label band: a big line (the O2/He mix) over a small line (name and date),
-  the same layout GasTag prints. Kept inside the 66dp adaptive-icon safe zone.
--->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Valve: neck, body, side outlet, handwheel on top -->
     <path
         android:fillColor="#FFB0BEC5"
         android:pathData="M50.5,32h7v4h-7z" />
@@ -24,25 +19,21 @@
     <path
         android:fillColor="#FF90A4AE"
         android:pathData="M49.25,22h9.5a1.25,1.25 0,0 1,1.25 1.25v0a1.25,1.25 0,0 1,-1.25 1.25h-9.5a1.25,1.25 0,0 1,-1.25 -1.25v0a1.25,1.25 0,0 1,1.25 -1.25z" />
-    <!-- Cylinder body with a shaded right side -->
     <path
         android:fillColor="#FFFFFFFF"
         android:pathData="M41,47A13,13 0,0 1,67 47V81A4,4 0,0 1,63 85H45A4,4 0,0 1,41 81Z" />
     <path
         android:fillColor="#FFDCE4E8"
         android:pathData="M61,36.05A13,13 0,0 1,67 47V81A4,4 0,0 1,63 85H61Z" />
-    <!-- Label band -->
     <path
         android:fillColor="#FFFFC93C"
         android:pathData="M41,50h26v15h-26z" />
     <path
         android:fillColor="#FFE8AE1E"
         android:pathData="M61,50h6v15h-6z" />
-    <!-- Big line: gas mix -->
     <path
         android:fillColor="#FF07344D"
         android:pathData="M46,53.5h16a1.5,1.5 0,0 1,1.5 1.5v2a1.5,1.5 0,0 1,-1.5 1.5h-16a1.5,1.5 0,0 1,-1.5 -1.5v-2a1.5,1.5 0,0 1,1.5 -1.5z" />
-    <!-- Small line: name and date -->
     <path
         android:fillColor="#FF07344D"
         android:pathData="M48.5,60.5h11a1,1 0,0 1,1 1v0a1,1 0,0 1,-1 1h-11a1,1 0,0 1,-1 -1v0a1,1 0,0 1,1 -1z" />

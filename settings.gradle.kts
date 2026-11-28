@@ -10,7 +10,12 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven("https://maven.universablockchain.com/") {
+            content {
+                includeGroup("net.sergeych")
+            }
+        }
     }
 }
 rootProject.name = "GasTag"
-include(":app")
+include(":app", ":shared")
