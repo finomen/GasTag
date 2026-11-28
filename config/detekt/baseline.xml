@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LoopWithTooManyJumpStatements:NiimbotClient.kt:NiimbotClient$while</ID>
+    <ID>ThrowsCount:EchoClient.kt:EchoClient$suspend fun connect</ID>
+    <ID>TooGenericExceptionCaught:BleGatt.kt:BleGatt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:EchoClient.kt:EchoClient$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MainViewModel.kt:MainViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NiimbotClient.kt:NiimbotClient$e: Exception</ID>
+  </CurrentIssues>
+</SmellBaseline>
