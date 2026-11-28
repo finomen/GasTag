@@ -31,12 +31,23 @@ jobs:
       - name: Android Lint
         run: ./gradlew lintDebug --console=plain
 
+      - name: Detekt
+        run: ./gradlew detekt --console=plain
+
       - name: Upload lint report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: lint-report
           path: app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
+
+      - name: Upload detekt report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: detekt-report
+          path: app/build/reports/detekt/
           if-no-files-found: ignore
 
       - uses: actions/setup-python@v7

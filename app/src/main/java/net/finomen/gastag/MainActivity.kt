@@ -32,7 +32,12 @@ class MainActivity : ComponentActivity() {
         // Edge-to-edge is mandatory from targetSdk 35; this also picks readable system-bar icon colours.
         enableEdgeToEdge()
         setContent {
-            MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+            val colorScheme = if (isSystemInDarkTheme()) {
+                darkColorScheme()
+            } else {
+                lightColorScheme()
+            }
+            MaterialTheme(colorScheme = colorScheme) {
                 MainScreen(hasPermissions = ::hasPermissions, requestPermissions = ::requestPermissions)
             }
         }
