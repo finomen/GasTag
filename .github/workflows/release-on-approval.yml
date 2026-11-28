@@ -5,6 +5,7 @@ on:
     types: [submitted]
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -14,8 +15,6 @@ jobs:
       github.event.review.state == 'approved' &&
       startsWith(github.event.pull_request.head.ref, 'release_')
     runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,15 +42,14 @@ jobs:
             --notes-file release_notes.md \
             --target "$BRANCH"
 
-  build:
-    needs: pre-release
-    uses: ./.github/workflows/release.yml
-    with:
-      tag: ${{ needs.pre-release.outputs.tag }}
-    secrets: inherit
+      - name: Start signed release build on the tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh workflow run release.yml --ref "$TAG" --repo "${{ github.repository }}"
 
   merge:
-    needs: build
+    needs: pre-release
     runs-on: ubuntu-latest
     steps:
       - name: Merge pull request
